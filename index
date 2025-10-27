@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCA-OMAD • Fase III v1.8 (quadro semanal)</title>
+<style>
+  :root{
+    --bg:#ffffff; --text:#0f172a; --muted:#64748b; --card:#f8fafc; --line:#e5e7eb;
+    --blue:#dbeafe; --green:#dcfce7; --peach:#ffedd5; --steel:#e5e7eb; --lilac:#ede9fe; --gold:#fef9c3;
+    --accent:#0f3b66; --good:#16a34a; --warn:#d97706; --bad:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:18px;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif}
+  h1{margin:0 0 4px;font-size:20px;color:var(--accent)}
+  .sub{color:#475569;font-size:12px;margin-bottom:14px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+  .btn{font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f3b66;cursor:pointer}
+  .btn.active{background:#0f3b66;color:#fff;border-color:#0f3b66}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px;margin:0 8px 10px 0}
+  .dot{width:8px;height:8px;border-radius:999px;background:#0f3b66}
+  .legend{font-size:12px;color:#374151;margin:10px 0 6px}
+  .pill{display:inline-block;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:600}
+  .manha .pill{background:var(--blue)} .omad .pill{background:var(--green)}
+  .pre .pill{background:var(--peach)} .pos .pill{background:var(--steel)}
+  .noite .pill{background:var(--lilac)} .av .pill{background:var(--gold)}
+  .board{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+  th:last-child, td:last-child{border-right:none}
+  th{position:sticky;top:0;background:#fff;font-weight:700;font-size:12px;letter-spacing:.2px;color:#111827;z-index:1}
+  th,td{padding:10px}
+  td{background:var(--card)}
+  .rowtitle{width:220px;background:#fff;font-weight:700;color:#111827}
+  .obs{width:280px;background:#fff;color:#334155;font-size:12px}
+  .day{font-weight:600;font-variant-numeric:tabular-nums}
+  .off{color:#94a3b8}
+  .note{margin-top:10px;padding:10px;border-radius:10px;background:#f9fafb;border:1px solid var(--line);font-size:12px;color:#334155}
+  input[type=checkbox]{width:18px;height:18px}
+  .mini{font-size:11px;color:#475569}
+  @media print{ .toolbar{display:none} th{top:auto} }
+</style>
+</head>
+<body>
+  <h1>MCA-OMAD • Guia Semanal (Fase III) — v1.8</h1>
+  <div class="sub">Treino de força: <strong>Seg–Sex às 19:00</strong> · Objetivo: <strong>hipertrofia com % gordura ↓</strong></div>
+
+  <div class="toolbar">
+    <button class="btn week-btn active" data-week="1">Semana 1</button>
+    <button class="btn week-btn" data-week="2">Semana 2</button>
+    <button class="btn week-btn" data-week="3">Semana 3</button>
+    <span class="badge"><span class="dot"></span> GH: <strong>Dom 1,5 mg · Ter 1,0 mg · Qui 1,0 mg</strong> (jejum)</span>
+    <span class="badge"><span class="dot"></span> Vit C extra (ascorbato Mg) <strong>Seg/Qua/Sex</strong> no OMAD</span>
+    <span class="badge"><span class="dot"></span> CoQ10: <strong>Seg–Sex</strong> no OMAD</span>
+  </div>
+
+  <p class="legend">
+    <span class="pill manha">🌅 Manhã</span>
+    <span class="pill omad">☀️ OMAD</span>
+    <span class="pill pre">🔥 Pré</span>
+    <span class="pill pos">💪 Pós</span>
+    <span class="pill noite">🌙 Noite</span>
+    <span class="pill av">⚡ Avançado</span>
+  </p>
+
+  <div class="board">
+    <table id="grid">
+      <thead>
+        <tr>
+          <th class="rowtitle">Seção / Item</th>
+          <th class="day" data-day="0">Dom</th>
+          <th class="day" data-day="1">Seg</th>
+          <th class="day" data-day="2">Ter</th>
+          <th class="day" data-day="3">Qua</th>
+          <th class="day" data-day="4">Qui</th>
+          <th class="day" data-day="5">Sex</th>
+          <th class="day" data-day="6">Sáb</th>
+          <th class="obs">Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- ============ MANHÃ ============ -->
+        <tr class="manha"><td class="rowtitle"><span class="pill">🌅 Manhã</span> GH (Genryzon)</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg">—</td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua">—</td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex">—</td>
+          <td class="col col-sab">—</td>
+          <td class="obs">Dom 1,5 mg · Ter/Qui 1,0 mg · Aplicar ao acordar, <b>jejum absoluto</b>.</td>
+        </tr>
+        <tr class="manha"><td class="rowtitle">Café + C8</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">10 mL C8 no café preto (manhã). Opcional +5 mL à tarde.</td>
+        </tr>
+        <tr class="manha"><td class="rowtitle">Vitamina D3 + K2 (4 gotas)</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg">—</td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua">—</td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex">—</td>
+          <td class="col col-sab">—</td>
+          <td class="obs"><b>Mesmos dias do GH</b> (Dom/Ter/Qui). Tomar 30–60 min após GH, com café + C8.</td>
+        </tr>
+        <tr class="manha"><td class="rowtitle">Liberdya (Venvanse gotas)</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Dose habitual prescrita · após café + C8.</td>
+        </tr>
+        <tr class="manha"><td class="rowtitle">Ômega-3 (Sports Research)</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">2 cápsulas manhã <b>Seg–Sex</b>; <b>Sábado opcional</b>. Domingo <b>off</b>.</td>
+        </tr>
+        <tr class="manha"><td class="rowtitle">Astaxantina</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab">—</td>
+          <td class="obs">12 mg manhã <b>Seg–Sex</b>. Sábado e Domingo <b>off</b>.</td>
+        </tr>
+        <tr class="manha"><td class="rowtitle">Hidrolift (½ sachê – 250 mL)</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">+500 mL no pré-treino em dias de treino.</td>
+        </tr>
+
+        <!-- ============ OMAD ============ -->
+        <tr class="omad"><td class="rowtitle"><span class="pill">☀️ OMAD</span> Carnes nobres + queijo</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Total 450–500 g + 80–100 g de queijo.</td>
+        </tr>
+        <tr class="omad"><td class="rowtitle">Verduras + batatas/macaxeira</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Verduras 100 g + azeite 10 mL · raiz pequena (~80–100 g).</td>
+        </tr>
+        <tr class="omad"><td class="rowtitle">CoQ10 (Ubiquinol 100 mg)</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab">—</td>
+          <td class="obs">Tomar com refeição <b>Seg–Sex</b>. Sábado e Domingo <b>off</b>.</td>
+        </tr>
+        <tr class="omad"><td class="rowtitle">Vitamina C extra (ascorbato de Mg) 500 mg</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter">—</td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui">—</td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab">—</td>
+          <td class="obs">Apenas <b>Seg/Qua/Sex</b> no OMAD (separe 4 h do Hidrolift).</td>
+        </tr>
+
+        <!-- ============ PRÉ-TREINO ============ -->
+        <tr class="pre"><td class="rowtitle"><span class="pill">🔥 Pré</span> Palatinose 10 g</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Dissolver em água 20–30 min antes.</td>
+        </tr>
+        <tr class="pre"><td class="rowtitle">Creatina 5–6 g</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Pode ir no mesmo copo da palatinose.</td>
+        </tr>
+        <tr class="pre"><td class="rowtitle">Acetyl-L-Carnitine 500 mg</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">15–20 min antes do treino. Energia mitocondrial + foco.</td>
+        </tr>
+        <tr class="pre"><td class="rowtitle">Hidrolift 500 mL (completo)</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">1 sachê completo (eletrólitos + vitamina C).</td>
+        </tr>
+        <tr class="pre"><td class="rowtitle">Tadalafila 10 mg</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg">—</td>
+          <td class="col col-ter">—</td>
+          <td class="col col-qua">—</td>
+          <td class="col col-qui">—</td>
+          <td class="col col-sex">—</td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Uso apenas no <b>sábado</b>, se desejado.</td>
+        </tr>
+
+        <!-- ============ PÓS ============ -->
+        <tr class="pos"><td class="rowtitle"><span class="pill">💪 Pós</span> Shake: BodyBalance + Whey</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Proteína total 30–35 g · + morango e goiaba/maçã.</td>
+        </tr>
+        <tr class="pos"><td class="rowtitle">Inulina / FOS</td>
+          <td class="col col-dom"><input type="checkbox" title="Ativo a partir de 26/out"></td>
+          <td class="col col-seg">—</td>
+          <td class="col col-ter"><input type="checkbox" title="Ativo a partir de 26/out"></td>
+          <td class="col col-qua">—</td>
+          <td class="col col-qui"><input type="checkbox" title="Ativo a partir de 26/out"></td>
+          <td class="col col-sex">—</td>
+          <td class="col col-sab"><input type="checkbox" title="Ativo a partir de 26/out"></td>
+          <td class="obs">2–3 g em dias alternados (Dom/Ter/Qui/Sáb <b>após 26/out</b>). Misturar no shake.</td>
+        </tr>
+
+        <!-- ============ NOITE ============ -->
+        <tr class="noite"><td class="rowtitle"><span class="pill">🌙 Noite</span> Magnesium Breakthrough</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">1 cápsula às ~21h. Evitar usar junto do café.</td>
+        </tr>
+        <tr class="noite"><td class="rowtitle">GABA + Melatonina</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">Dose habitual. Tomar 15–30 min antes de deitar.</td>
+        </tr>
+
+        <!-- ============ AVANÇADO ============ -->
+        <tr class="av"><td class="rowtitle"><span class="pill">⚡ Avançado</span> R-ALA Cyclodextrin 500 mg</td>
+          <td class="col col-dom">—</td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab">—</td>
+          <td class="obs">Tomar 15–20 min após o GH (Seg–Sex). <span class="mini">Inicia 26/out.</span></td>
+        </tr>
+        <tr class="av"><td class="rowtitle">Methyl Charge+ (sublingual)</td>
+          <td class="col col-dom"><input type="checkbox"></td>
+          <td class="col col-seg"><input type="checkbox"></td>
+          <td class="col col-ter"><input type="checkbox"></td>
+          <td class="col col-qua"><input type="checkbox"></td>
+          <td class="col col-qui"><input type="checkbox"></td>
+          <td class="col col-sex"><input type="checkbox"></td>
+          <td class="col col-sab"><input type="checkbox"></td>
+          <td class="obs">1 pump manhã + 1 pump noite (diário a partir de 26/out).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Dicas rápidas</strong><br>
+    • <b>Sem café</b> nas 2–3 h antes do treino (evita hipotensão/taquicardia com ALCAR/R-ALA).<br>
+    • <b>Ômega-3 + Astaxantina</b> juntos (gordura do C8/OMAD melhora absorção).<br>
+    • <b>Vit C extra</b> é acréscimo (Hidrolift já traz ~100 mg). Use <b>Seg/Qua/Sex</b> no OMAD.
+  </div>
+
+<script>
+/* =================== Datas & Semanas =================== */
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Belem';
+const msDay = 86400000;
+const weeks = [
+  {label:1, start:new Date('2025-10-19T12:00:00'), end:new Date('2025-10-25T12:00:00')},
+  {label:2, start:new Date('2025-10-26T12:00:00'), end:new Date('2025-11-01T12:00:00')},
+  {label:3, start:new Date('2025-11-02T12:00:00'), end:new Date('2025-11-08T12:00:00')},
+];
+let currentWeek = weeks[0];
+
+/* =================== Estado (localStorage) =================== */
+const STORE_KEY = 'mca_omad_v18_board';
+function loadState(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY))||{} }catch(_){ return {} } }
+function saveState(o){ localStorage.setItem(STORE_KEY, JSON.stringify(o)) }
+let state = loadState(); // { checks: {key:true}, ui:{week:1} }
+if(!state.checks) state.checks = {};
+if(!state.ui) state.ui = {week:1};
+
+/* =================== Cabeçalho de dias =================== */
+const weekdays = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function applyWeekHeaders(){
+  document.querySelectorAll('th.day').forEach(th=>{
+    const i = Number(th.dataset.day);
+    const d = new Date(currentWeek.start.getTime()+i*msDay);
+    const dm = new Intl.DateTimeFormat('pt-BR',{day:'2-digit', month:'2-digit', timeZone:tz}).format(d);
+    th.textContent = `${weekdays[i]} (${dm})`;
+  });
+}
+
+/* =================== Helpers de chave =================== */
+function weekdayIndexFromClass(td){
+  const m = td.className.match(/col-(dom|seg|ter|qua|qui|sex|sab)/);
+  const map = {dom:0,seg:1,ter:2,qua:3,qui:4,sex:5,sab:6};
+  return m ? map[m[1]] : 0;
+}
+function dateForWeekday(w, idx){ return new Date(w.start.getTime()+idx*msDay);
